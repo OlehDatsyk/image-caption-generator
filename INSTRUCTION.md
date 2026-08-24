@@ -48,11 +48,11 @@ version **3.12 or newer**.
    bottom that says **"Add python.exe to PATH"**. This step is easy to
    miss and causes most beginner problems later.
 
-   | Screen | What to do |
-   |---|---|
+   | Screen         | What to do                       |
+   | -------------- | -------------------------------- |
    | Install screen | ☑ Check "Add python.exe to PATH" |
-   | Install screen | Click "Install Now" |
-   | Finish screen | Click "Close" |
+   | Install screen | Click "Install Now"              |
+   | Finish screen  | Click "Close"                    |
 
 5. To confirm it worked, open the **Start Menu**, type `cmd`, and press
    Enter to open Command Prompt. Type:
@@ -164,16 +164,16 @@ Extensions add features to VS Code. Install these two:
    squares, one detached).
 3. Search for and install each of the following (click **Install** on each):
 
-   | Extension | Publisher | Why you need it |
-   |---|---|---|
-   | Python | Microsoft | Python language support, running/debugging |
-   | Pylance | Microsoft | Fast, smart Python autocomplete and error checking |
+   | Extension | Publisher | Why you need it                                    |
+   | --------- | --------- | -------------------------------------------------- |
+   | Python    | Microsoft | Python language support, running/debugging         |
+   | Pylance   | Microsoft | Fast, smart Python autocomplete and error checking |
 
    Optional but helpful:
 
-   | Extension | Publisher | Why you might want it |
-   |---|---|---|
-   | Ruff | Astral Software | Highlights style/quality issues in Python code |
+   | Extension | Publisher       | Why you might want it                          |
+   | --------- | --------------- | ---------------------------------------------- |
+   | Ruff      | Astral Software | Highlights style/quality issues in Python code |
 
 This project also includes a `.vscode/extensions.json` file, so when you
 open the project folder, VS Code will automatically suggest installing
@@ -219,11 +219,13 @@ on your computer. Think of it as a clean toolbox just for this app.
 3. Run:
 
    **Windows:**
+
    ```bash
    python -m venv venv
    ```
 
    **macOS:**
+
    ```bash
    python3 -m venv venv
    ```
@@ -243,16 +245,19 @@ on your computer. Think of it as a clean toolbox just for this app.
 your computer's main Python installation.
 
 **Windows (Command Prompt):**
+
 ```bash
 venv\Scripts\activate
 ```
 
 **Windows (PowerShell):**
+
 ```bash
 venv\Scripts\Activate.ps1
 ```
 
 **macOS / Linux:**
+
 ```bash
 source venv/bin/activate
 ```
@@ -307,11 +312,13 @@ shared or committed to Git.
    after - just a period and "env").
 
    **Windows (Command Prompt):**
+
    ```bash
    copy .env.example .env
    ```
 
    **macOS / Linux:**
+
    ```bash
    cp .env.example .env
    ```
@@ -452,22 +459,22 @@ at the bottom.
 
 Work through this checklist to confirm everything works end to end.
 
-| # | Feature | How to test | Expected result |
-|---|---|---|---|
-| 1 | Image upload | Drag a photo onto the upload box | Preview appears, Generate button enables |
-| 2 | Camera upload | Click "Use camera", allow permission | Browser camera opens, a photo is captured and previewed |
-| 3 | Standard caption | Set Mode = "Standard caption", click Generate | Short one/two sentence caption appears |
-| 4 | Detailed description | Set Mode = "Detailed description", click Generate | A "Detailed description" section appears with multiple sentences |
-| 5 | Accessibility mode | Set Mode = "Accessibility mode", click Generate | Result card header reads "Alt text" and content is objective/descriptive |
-| 6 | Tone options | Try "Creative" and "Technical" tones | Caption wording noticeably changes style |
-| 7 | Streaming | Check "Stream caption as it's written", click Generate | A "Live preview" card fills in text progressively before the final card appears |
-| 8 | Copy caption | Click the "Copy" button | A toast reading "Copied to clipboard" appears; paste elsewhere to confirm |
-| 9 | Download caption | Click the "Download" button | A `caption.txt` file is saved to your Downloads folder |
-| 10 | History | Generate 2-3 captions, then look at the History section | Each generated caption is listed with filename and timestamp |
-| 11 | History download | Click the download icon on a history row | A `.txt` file downloads with that record's full details |
-| 12 | History delete | Click the delete icon on a history row | The row disappears; refresh confirms it stays gone |
-| 13 | Dark mode | Click the sun/moon icon top-right | The entire interface switches color themes instantly |
-| 14 | Responsive design | Resize your browser window narrower, or open on a phone | Layout reflows to a single column, all controls remain usable |
+| #   | Feature              | How to test                                             | Expected result                                                                 |
+| --- | -------------------- | ------------------------------------------------------- | ------------------------------------------------------------------------------- |
+| 1   | Image upload         | Drag a photo onto the upload box                        | Preview appears, Generate button enables                                        |
+| 2   | Camera upload        | Click "Use camera", allow permission                    | Browser camera opens, a photo is captured and previewed                         |
+| 3   | Standard caption     | Set Mode = "Standard caption", click Generate           | Short one/two sentence caption appears                                          |
+| 4   | Detailed description | Set Mode = "Detailed description", click Generate       | A "Detailed description" section appears with multiple sentences                |
+| 5   | Accessibility mode   | Set Mode = "Accessibility mode", click Generate         | Result card header reads "Alt text" and content is objective/descriptive        |
+| 6   | Tone options         | Try "Creative" and "Technical" tones                    | Caption wording noticeably changes style                                        |
+| 7   | Streaming            | Check "Stream caption as it's written", click Generate  | A "Live preview" card fills in text progressively before the final card appears |
+| 8   | Copy caption         | Click the "Copy" button                                 | A toast reading "Copied to clipboard" appears; paste elsewhere to confirm       |
+| 9   | Download caption     | Click the "Download" button                             | A `caption.txt` file is saved to your Downloads folder                          |
+| 10  | History              | Generate 2-3 captions, then look at the History section | Each generated caption is listed with filename and timestamp                    |
+| 11  | History download     | Click the download icon on a history row                | A `.txt` file downloads with that record's full details                         |
+| 12  | History delete       | Click the delete icon on a history row                  | The row disappears; refresh confirms it stays gone                              |
+| 13  | Dark mode            | Click the sun/moon icon top-right                       | The entire interface switches color themes instantly                            |
+| 14  | Responsive design    | Resize your browser window narrower, or open on a phone | Layout reflows to a single column, all controls remain usable                   |
 
 ---
 
@@ -487,17 +494,17 @@ There are two ways to save a caption outside the app:
 
 ## 15. Common errors
 
-| Error message | What it means | Fix |
-|---|---|---|
-| `'python' is not recognized as an internal or external command` | Python is not installed, or wasn't added to PATH | Reinstall Python and check "Add python.exe to PATH" (Section 1) |
-| `The server is missing an OPENAI_API_KEY` (banner in the app) | `.env` still has the placeholder key, or is missing | Follow Section 9 and 10 to set a real key, then restart the app |
-| `ModuleNotFoundError: No module named 'fastapi'` | Dependencies weren't installed, or your venv isn't activated | Run Section 7 (activate) then Section 8 (install) again |
-| `Address already in use` / `port 8000 is already in use` | Another program (often a previous run of this app) is using port 8000 | Close the other terminal window, or change `PORT` in `.env` |
-| `The vision service returned an error: Incorrect API key provided` | Your API key is invalid, expired, or mistyped | Generate a new key (Section 10) and paste it carefully into `.env` |
-| `Image is too large` | Your file exceeds the 8 MB limit | Use a smaller image, or raise `MAX_UPLOAD_MB` in `.env` |
-| `Unsupported image format` | You uploaded something other than JPEG/PNG/WEBP | Convert or choose a different image |
-| Camera button does nothing | Browser blocked camera permission, or no camera is present | Check your browser's site permissions and allow camera access |
-| macOS says "app can't be opened because it is from an unidentified developer" | macOS Gatekeeper is blocking the `.command` script | Right-click the file -> Open -> confirm Open |
+| Error message                                                                 | What it means                                                         | Fix                                                                |
+| ----------------------------------------------------------------------------- | --------------------------------------------------------------------- | ------------------------------------------------------------------ |
+| `'python' is not recognized as an internal or external command`               | Python is not installed, or wasn't added to PATH                      | Reinstall Python and check "Add python.exe to PATH" (Section 1)    |
+| `The server is missing an OPENAI_API_KEY` (banner in the app)                 | `.env` still has the placeholder key, or is missing                   | Follow Section 9 and 10 to set a real key, then restart the app    |
+| `ModuleNotFoundError: No module named 'fastapi'`                              | Dependencies weren't installed, or your venv isn't activated          | Run Section 7 (activate) then Section 8 (install) again            |
+| `Address already in use` / `port 8000 is already in use`                      | Another program (often a previous run of this app) is using port 8000 | Close the other terminal window, or change `PORT` in `.env`        |
+| `The vision service returned an error: Incorrect API key provided`            | Your API key is invalid, expired, or mistyped                         | Generate a new key (Section 10) and paste it carefully into `.env` |
+| `Image is too large`                                                          | Your file exceeds the 8 MB limit                                      | Use a smaller image, or raise `MAX_UPLOAD_MB` in `.env`            |
+| `Unsupported image format`                                                    | You uploaded something other than JPEG/PNG/WEBP                       | Convert or choose a different image                                |
+| Camera button does nothing                                                    | Browser blocked camera permission, or no camera is present            | Check your browser's site permissions and allow camera access      |
+| macOS says "app can't be opened because it is from an unidentified developer" | macOS Gatekeeper is blocking the `.command` script                    | Right-click the file -> Open -> confirm Open                       |
 
 ---
 
@@ -650,16 +657,16 @@ touching the web layer or the frontend.
 If this project sparked your interest in the technologies it uses, here
 are good next places to learn more:
 
-| Topic | Where to learn more |
-|---|---|
-| Python basics | https://docs.python.org/3/tutorial/ |
-| FastAPI | https://fastapi.tiangolo.com/tutorial/ |
-| Pydantic (data validation) | https://docs.pydantic.dev/latest/ |
-| REST APIs in general | https://developer.mozilla.org/en-US/docs/Glossary/REST |
-| OpenAI API & vision models | https://platform.openai.com/docs |
-| SQL and SQLite | https://www.sqlitetutorial.net/ |
-| Git & GitHub basics | https://docs.github.com/en/get-started |
-| HTML/CSS/JavaScript | https://developer.mozilla.org/en-US/docs/Learn |
+| Topic                       | Where to learn more                                                          |
+| --------------------------- | ---------------------------------------------------------------------------- |
+| Python basics               | https://docs.python.org/3/tutorial/                                          |
+| FastAPI                     | https://fastapi.tiangolo.com/tutorial/                                       |
+| Pydantic (data validation)  | https://docs.pydantic.dev/latest/                                            |
+| REST APIs in general        | https://developer.mozilla.org/en-US/docs/Glossary/REST                       |
+| OpenAI API & vision models  | https://platform.openai.com/docs                                             |
+| SQL and SQLite              | https://www.sqlitetutorial.net/                                              |
+| Git & GitHub basics         | https://docs.github.com/en/get-started                                       |
+| HTML/CSS/JavaScript         | https://developer.mozilla.org/en-US/docs/Learn                               |
 | Clean Architecture concepts | Search "Clean Architecture Robert C. Martin" for the original book and talks |
 
 A natural next project: try adding a new caption **mode** (for example,

@@ -2,9 +2,9 @@
 setlocal enabledelayedexpansion
 title Image Caption Generator - Startup
 
-echo ============================================================
-echo   Image Caption Generator - Startup
-echo ============================================================
+echo ===============================================================
+echo   Image Caption Generator - Startup (Was made by Oleh Datsyk)
+echo ===============================================================
 echo.
 
 REM ---------------------------------------------------------------

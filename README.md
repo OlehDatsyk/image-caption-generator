@@ -34,15 +34,15 @@ frontend framework, no bloat.
 
 ## Features
 
-| Category | Capability |
-|---|---|
-| Input | Drag-and-drop upload, click-to-browse upload, live camera capture |
-| AI captioning | Standard caption, detailed description, accessibility-first alt text |
-| AI output | Structured JSON output (caption, description, alt text, tags, mood, confidence) |
-| AI streaming | Token-by-token live preview via Server-Sent Events |
-| Output actions | Copy to clipboard, download as a `.txt` file |
-| History | Every generated caption is stored locally in SQLite and browsable/downloadable/deletable |
-| UI | Dark mode with system-preference detection, fully responsive layout |
+| Category       | Capability                                                                               |
+| -------------- | ---------------------------------------------------------------------------------------- |
+| Input          | Drag-and-drop upload, click-to-browse upload, live camera capture                        |
+| AI captioning  | Standard caption, detailed description, accessibility-first alt text                     |
+| AI output      | Structured JSON output (caption, description, alt text, tags, mood, confidence)          |
+| AI streaming   | Token-by-token live preview via Server-Sent Events                                       |
+| Output actions | Copy to clipboard, download as a `.txt` file                                             |
+| History        | Every generated caption is stored locally in SQLite and browsable/downloadable/deletable |
+| UI             | Dark mode with system-preference detection, fully responsive layout                      |
 
 ## How vision models understand images
 
@@ -59,7 +59,7 @@ In practice this means the model can:
 - Read text that appears inside the image
 - Reason about spatial relationships ("the cup is to the left of the laptop")
 - Infer mood, style, and context, not just literal contents
-- Follow natural-language instructions about *how* to describe what it sees
+- Follow natural-language instructions about _how_ to describe what it sees
 
 This application sends the uploaded image to the model as a base64-encoded
 `input_image` content part alongside a text instruction, using OpenAI's
@@ -176,13 +176,13 @@ Prefer a guided, zero-assumptions walkthrough? See **[INSTRUCTION.md](INSTRUCTIO
 All configuration is via environment variables (loaded from `.env`). See
 [`.env.example`](.env.example) for the full list. The essentials:
 
-| Variable | Description | Default |
-|---|---|---|
-| `OPENAI_API_KEY` | Your OpenAI API key (required) | - |
-| `OPENAI_MODEL` | Vision-capable model name | `gpt-4o-mini` |
-| `MAX_UPLOAD_MB` | Maximum upload size in megabytes | `8` |
-| `DATABASE_PATH` | SQLite file location | `data/history.db` |
-| `HOST` / `PORT` | Bind address | `127.0.0.1` / `8000` |
+| Variable         | Description                      | Default              |
+| ---------------- | -------------------------------- | -------------------- |
+| `OPENAI_API_KEY` | Your OpenAI API key (required)   | -                    |
+| `OPENAI_MODEL`   | Vision-capable model name        | `gpt-4o-mini`        |
+| `MAX_UPLOAD_MB`  | Maximum upload size in megabytes | `8`                  |
+| `DATABASE_PATH`  | SQLite file location             | `data/history.db`    |
+| `HOST` / `PORT`  | Bind address                     | `127.0.0.1` / `8000` |
 
 ## Running the app
 
@@ -198,16 +198,16 @@ install dependencies, and launch the app automatically.
 
 ## API reference
 
-| Method | Path | Description |
-|---|---|---|
-| `GET` | `/` | The web application |
-| `GET` | `/api/health` | Health check and configuration status |
-| `POST` | `/api/caption` | Generate a structured caption for an uploaded image |
-| `POST` | `/api/caption/stream` | Stream a plain-text caption preview (SSE) |
-| `GET` | `/api/history` | List paginated caption history |
-| `GET` | `/api/history/{id}` | Fetch a single history record |
-| `GET` | `/api/history/{id}/download` | Download a history record as `.txt` |
-| `DELETE` | `/api/history/{id}` | Delete a history record |
+| Method   | Path                         | Description                                         |
+| -------- | ---------------------------- | --------------------------------------------------- |
+| `GET`    | `/`                          | The web application                                 |
+| `GET`    | `/api/health`                | Health check and configuration status               |
+| `POST`   | `/api/caption`               | Generate a structured caption for an uploaded image |
+| `POST`   | `/api/caption/stream`        | Stream a plain-text caption preview (SSE)           |
+| `GET`    | `/api/history`               | List paginated caption history                      |
+| `GET`    | `/api/history/{id}`          | Fetch a single history record                       |
+| `GET`    | `/api/history/{id}/download` | Download a history record as `.txt`                 |
+| `DELETE` | `/api/history/{id}`          | Delete a history record                             |
 
 Interactive OpenAPI docs are available at **`/docs`** while the server is
 running.
