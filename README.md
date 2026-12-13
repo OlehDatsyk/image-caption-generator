@@ -1,5 +1,9 @@
 # Image Caption Generator
 
+> **Live demo:** [image-caption-generator-4aba.onrender.com](https://image-caption-generator-4aba.onrender.com) · **Repository:** [OlehDatsyk/image-caption-generator](https://github.com/OlehDatsyk/image-caption-generator)
+>
+> Hosted on Render's free plan, so the first visit after a quiet spell can take up to a minute while the service wakes up.
+
 An enterprise-grade AI image captioning service. Upload a photo or capture one
 with your camera, and a vision-capable AI model returns a structured caption,
 a detailed description, accessibility-ready alt text, mood, and topic tags -
