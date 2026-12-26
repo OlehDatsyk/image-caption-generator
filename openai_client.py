@@ -85,10 +85,17 @@ class VisionCaptionClient:
 
     def __init__(self, settings: Settings) -> None:
         self._settings = settings
-        self._client = AsyncOpenAI(
-            api_key=settings.openai_api_key,
-            timeout=settings.openai_timeout_seconds,
-        )
+        # Built on first use: the SDK refuses an empty API key, and the app
+        # must still start without one (the routes then answer 503).
+        self._client: AsyncOpenAI | None = None
+
+    def _sdk(self) -> AsyncOpenAI:
+        if self._client is None:
+            self._client = AsyncOpenAI(
+                api_key=self._settings.openai_api_key,
+                timeout=self._settings.openai_timeout_seconds,
+            )
+        return self._client
 
     @property
     def model(self) -> str:
@@ -116,7 +123,7 @@ class VisionCaptionClient:
         """Call the Responses API once and return the parsed structured caption."""
         instructions = self._build_instructions(mode, tone, language)
         try:
-            response = await self._client.responses.create(
+            response = await self._sdk().responses.create(
                 model=self._settings.openai_model,
                 instructions=instructions,
                 input=[
@@ -166,7 +173,7 @@ class VisionCaptionClient:
             "formatting) for this live streaming preview."
         )
         try:
-            async with self._client.responses.stream(
+            async with self._sdk().responses.stream(
                 model=self._settings.openai_model,
                 instructions=instructions,
                 input=[
